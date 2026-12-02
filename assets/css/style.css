@@ -1,0 +1,135 @@
+/* Art Skill Performance — house stylesheet
+   Obsidian + gold, lacquer red used once or twice per page. Quiet over loud. */
+@font-face{font-family:"Jupiter Box";src:url("../../fonts/JupiterBox-CutOne.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Jupiter Roman";src:url("../../fonts/JupiterRoman-CutThree.woff2") format("woff2"),url("../../fonts/JupiterRoman-CutThree.ttf") format("truetype");font-display:swap}
+:root{
+  --field:#070605;
+  --field-2:#0d0b09;
+  --gold:#d4af6a;
+  --gold-dim:rgba(212,175,106,.55);
+  --rule:rgba(212,175,106,.28);
+  --red:#c6182a;
+  --cream:#f0ebde;
+  --cream-dim:rgba(240,235,222,.74);
+  --cream-faint:rgba(240,235,222,.52);
+}
+*{box-sizing:border-box}
+html{background:var(--field)}
+body{margin:0;background:var(--field);color:var(--cream);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.7;font-size:17px}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+.cjk{font-family:"Noto Serif CJK JP","Hiragino Mincho ProN","Yu Mincho",serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 72px}
+.wrap-wide{max-width:1080px;margin:0 auto;padding:0 22px 72px}
+
+/* ---------- masthead / nav ---------- */
+.masthead{text-align:center;padding:34px 16px 0}
+.masthead .seal-mini{width:54px;height:54px;opacity:.92}
+.nav{font-family:"Jupiter Roman",Georgia,serif;text-align:center;letter-spacing:.26em;
+  font-size:12.5px;text-transform:uppercase;padding:18px 0 14px;border-bottom:1px solid var(--rule)}
+.nav a{color:var(--cream-dim);margin:0 16px;white-space:nowrap}
+.nav a:hover{color:var(--gold);text-decoration:none}
+.nav a[aria-current="page"]{color:var(--gold)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#14100b 0%,var(--field) 62%)}
+.hero-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 2.4s ease}
+.hero-canvas.on{opacity:1}
+.hero-poster{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity 2.4s ease}
+.hero-poster img{width:min(430px,72vw);height:auto;opacity:.9;
+  filter:drop-shadow(0 0 64px rgba(212,175,106,.20))}
+.hero-poster.dim{opacity:.16}
+.hero-inner{position:relative;z-index:2;text-align:center;padding:120px 20px 90px;pointer-events:none}
+.hero-inner a{pointer-events:auto}
+.hero .mark-line{font-family:"Jupiter Box",Georgia,serif;font-size:clamp(30px,6.4vw,58px);
+  letter-spacing:.07em;line-height:1.12;color:var(--cream);margin:0;text-shadow:0 2px 30px rgba(0,0,0,.85)}
+.hero .sub-line{font-family:"Jupiter Roman",Georgia,serif;letter-spacing:.34em;font-size:clamp(11px,1.6vw,14px);
+  color:var(--gold);text-transform:uppercase;margin-top:20px;text-shadow:0 1px 14px rgba(0,0,0,.9)}
+.hero .scroll-hint{margin-top:9vh;font-family:"Jupiter Roman",Georgia,serif;letter-spacing:.3em;
+  font-size:11px;color:var(--cream-faint);text-transform:uppercase}
+
+/* ---------- page heads (inner pages) ---------- */
+.page-head{text-align:center;padding:64px 10px 8px}
+.page-head .kicker{font-family:"Jupiter Roman",Georgia,serif;letter-spacing:.32em;font-size:12px;
+  color:var(--gold);text-transform:uppercase}
+.page-head h1{font-family:"Jupiter Box",Georgia,serif;font-weight:400;font-size:clamp(30px,5.6vw,50px);
+  letter-spacing:.06em;line-height:1.15;margin:16px 0 0;color:var(--cream)}
+.page-head .lede{max-width:620px;margin:22px auto 0;color:var(--cream-dim);font-size:18px}
+
+/* ---------- sections ---------- */
+section{padding:56px 0 8px}
+.sec-head{font-family:"Jupiter Box",Georgia,serif;font-weight:400;font-size:clamp(21px,3.4vw,29px);
+  letter-spacing:.06em;color:var(--cream);margin:0 0 6px}
+.sec-kicker{font-family:"Jupiter Roman",Georgia,serif;letter-spacing:.3em;font-size:11.5px;
+  color:var(--gold);text-transform:uppercase;margin-bottom:12px}
+.sec-rule{width:64px;height:1px;background:var(--gold-dim);margin:18px 0 26px}
+p{color:var(--cream-dim);margin:0 0 18px}
+p strong,li strong{color:var(--cream);font-weight:600}
+.lede-p{font-size:19px;color:var(--cream-dim)}
+.center{text-align:center}
+.center .sec-rule{margin-left:auto;margin-right:auto}
+
+/* ---------- wings ---------- */
+.wings{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:10px}
+.wing{border:1px solid var(--rule);background:linear-gradient(180deg,var(--field-2),rgba(13,11,9,.35));
+  padding:30px 24px 24px;text-align:left}
+.wing .glyph{font-size:34px;color:var(--red);line-height:1}
+.wing h3{font-family:"Jupiter Box",Georgia,serif;font-weight:400;letter-spacing:.06em;
+  font-size:19px;color:var(--cream);margin:16px 0 4px}
+.wing .wing-sub{font-family:"Jupiter Roman",Georgia,serif;letter-spacing:.18em;font-size:11px;
+  color:var(--gold);text-transform:uppercase;margin-bottom:14px}
+.wing p{font-size:15.5px;margin-bottom:0}
+.wing-block{padding:44px 0 6px;border-top:1px solid var(--rule)}
+.wing-block:first-of-type{border-top:none}
+.wing-block .glyph{font-size:40px;color:var(--red)}
+.wing-block h2{font-family:"Jupiter Box",Georgia,serif;font-weight:400;letter-spacing:.06em;
+  font-size:clamp(23px,4vw,32px);color:var(--cream);margin:14px 0 2px}
+.wing-block .wing-sub{font-family:"Jupiter Roman",Georgia,serif;letter-spacing:.22em;font-size:12px;
+  color:var(--gold);text-transform:uppercase;margin-bottom:18px}
+ul.series{list-style:none;padding:0;margin:0}
+ul.series li{padding:13px 0;border-bottom:1px solid rgba(212,175,106,.14);color:var(--cream-dim)}
+ul.series li:last-child{border-bottom:none}
+ul.series .s-name{color:var(--cream)}
+ul.series .s-cadence{font-family:"Jupiter Roman",Georgia,serif;letter-spacing:.18em;font-size:11px;
+  color:var(--gold);text-transform:uppercase;margin-left:12px;white-space:nowrap}
+
+/* ---------- flow ---------- */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:8px}
+.step{border-top:1px solid var(--gold-dim);padding-top:16px}
+.step .n{font-family:"Jupiter Roman",Georgia,serif;letter-spacing:.2em;font-size:11px;color:var(--gold);text-transform:uppercase}
+.step h4{font-family:Georgia,serif;font-size:17px;color:var(--cream);margin:8px 0 6px;font-weight:600}
+.step p{font-size:14.5px;margin:0}
+
+/* ---------- series line ---------- */
+.series-line{border:1px solid var(--rule);padding:38px 30px;text-align:center;background:rgba(13,11,9,.5)}
+.series-line .the-line{font-size:clamp(19px,3vw,25px);color:var(--cream);letter-spacing:.02em}
+.series-line .note{font-size:14.5px;color:var(--cream-faint);margin:12px 0 0}
+
+/* ---------- door ---------- */
+.door-list{list-style:none;padding:0;margin:26px 0 0;text-align:center}
+.door-list li{padding:20px 0;border-bottom:1px solid rgba(212,175,106,.14)}
+.door-list li:last-child{border-bottom:none}
+.door-list .d-label{font-family:"Jupiter Roman",Georgia,serif;letter-spacing:.28em;font-size:11.5px;
+  color:var(--gold);text-transform:uppercase;display:block;margin-bottom:8px}
+.door-list .d-value{font-size:19px;color:var(--cream)}
+.door-list .mail{font-family:"Jupiter Roman",Georgia,serif;letter-spacing:.06em}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--rule);margin-top:64px;padding:34px 22px 40px;text-align:center}
+footer .seal-mini{width:44px;height:44px;opacity:.85}
+footer .f-name{font-family:"Jupiter Roman",Georgia,serif;letter-spacing:.3em;font-size:12px;
+  color:var(--cream-dim);text-transform:uppercase;margin-top:14px}
+footer .f-line{font-family:"Jupiter Roman",Georgia,serif;letter-spacing:.14em;font-size:11.5px;
+  color:var(--cream-faint);text-transform:uppercase;margin-top:8px}
+
+@media (max-width:760px){
+  .wings{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr 1fr}
+  .nav a{margin:0 8px}
+  .hero{min-height:84vh}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-canvas{display:none}
+}
